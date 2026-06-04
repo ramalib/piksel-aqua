@@ -1,26 +1,75 @@
 @import "tailwindcss";
 
+@theme {
+  /* ── Brand Green — Piksel Aqua primary ── */
+  --color-brand-50:  #EDF7EA;
+  --color-brand-100: #D4EDCF;
+  --color-brand-200: #A9DAA0;
+  --color-brand-300: #7CC870;
+  --color-brand-400: #52B545;
+  --color-brand-500: #39B54A;
+  --color-brand-600: #2EA51A;   /* PRIMARY */
+  --color-brand-700: #237D13;   /* hover / depth */
+  --color-brand-800: #1A5B0E;
+  --color-brand-900: #112E08;
+
+  /* ── Dark backgrounds ── */
+  --color-navy:       #1A2820;  /* dark green-black — headings, footer */
+  --color-navy-light: #1F3028;  /* slightly lighter for footer surface */
+
+  /* ── Surface tints ── */
+  --color-water-50:  #F7FAF7;   /* alternating section background */
+  --color-water-100: #EDF7EA;   /* same as brand-50 */
+
+  /* ── Font ── */
+  --font-sans: var(--font-jakarta);
+}
+
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #1A2820;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── WhatsApp button pulse ── */
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0.55); }
+  70%  { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 0 0 0   rgba(37, 211, 102, 0); }
+}
+
+.wa-pulse {
+  animation: wa-pulse 2.8s ease-in-out infinite;
+}
+
+/* ── Subtle float for badges ── */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+.float-badge   { animation: float-y 3.8s ease-in-out infinite; }
+.float-badge-2 { animation: float-y 4.2s ease-in-out infinite; animation-delay: 0.6s; }
+.float-badge-3 { animation: float-y 3.5s ease-in-out infinite; animation-delay: 1.2s; }
+
+/* ── Accessibility: respect reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
